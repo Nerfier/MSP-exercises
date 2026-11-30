@@ -44,6 +44,10 @@ def test_roll_returns_what_the_generator_gives():
     assert die.value == 4
 
 
+def test_hand_has_five_dice_by_default():
+    assert len(Hand().dice) == 5
+
+
 def test_hand_total_is_the_sum_of_the_dice():
     hand = Hand(count=3, rng=FixedRandom(1, 5, 6))
     assert hand.roll() == [1, 5, 6]
