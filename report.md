@@ -1,0 +1,145 @@
+# My view on clean code: *a title of your own*
+
+<!--
+The template for your report in Assignment 3: copy it to report.md in the root of your repo and write there, never
+in this file. Keep the headings. Replace each comment with your text.
+
+You write the report as you go: most exercises end with a step "Your findings on ..." that tells you which chapter
+to add a few lines to. Bullets are fine while you work; rewrite them into prose before you hand in.
+
+Every claim about your own work needs evidence that only you have: a commit (its SHA, linked), a line of code, a
+number you measured, a mistake you made. A general definition without an example of your own does not count.
+
+doc/writing-the-report.md explains what each part should contain, and how it is graded.
+-->
+
+- **Name:** *David Charlier*
+- **Email:** *david.charlier@gmx.de*
+- **Education program:** *Software Development*
+- **Group in Assignment 2:** *Group 42, [repository](https://github.com/CatDruid/SPAssignment2)*
+- **Video:** *link to your video, 5 to 7 minutes*
+
+## 1 What I think clean code is, version 1
+
+I think the definition of clean code can be seperated based on the factors that make it up:
+
+Readability:
+For readability I think the most important aspect is that each function and class has one purpose which can be inferred from the name; This outlines a clear structure that makes it easy to follow. On a smaller scope formatting plays a huge role. For example, after declaring the variables at the start of the method, leave two lines of space until the 'real' execution starts and then more space when a value is returned or the final line is executed. This creates visual seperations between the steps of the method. Also, I think it is important to differantaite between 'elegant' and readable code; Even though a one-liner may look cooler, does not mean it is more readable.
+
+Testing:
+The main difference between easy to test and hard to test code is the structure. When you keep each method or class focused on one thing, it makes it easier to outline the behaviours to test for and narrows down the number of edge-cases per test subject. Predictable outcomes are also a must to some extent to assert the correctnes of the output. This, for example, is done nicely in `dice.py`, where you can pass a fixed rng to the dice to test for the correct result.
+
+Future changes
+Compartmentalization is very important to make future changes more easy. For example, a codebase, where the frontend is completely seperated from the business logic in the backend, makes it easy to change from a website to an app. Having parts not rely on the others and be indepentend is key to this. This describes the standard of `low coupling and high cohesion`. Also, the other two factors, readability and testability, play a huge role in making future changes easier.
+
+<!--
+Replace this comment with one to three paragraphs: what makes code easy or hard to read, test and change, in your
+own words, from the code you have met so far.
+
+Written at the end of exercise 03, before the course has said much about clean code, and committed then. Do not
+change the text afterwards: chapter 11 compares with it, and the commit shows when it was written.
+-->
+
+## 2 The project and its tools
+
+<!--
+How a Python project is set up in the course, and the tools that keep it in order: uv, poe, ruff, pytest, coverage.
+Which helped you, which got in your way, and which would you keep in your next project?
+-->
+
+- uv is new; though new other project managers like git or node.js
+- poe is new; I like it, its nice to have preset commands to run certain things for checks etc
+- ruff new idk what it does for now tbh; gives you the option for quick fixes ?
+- Tests I knew but not to the extent of coverage or the complexities
+- md I know but had to fresh up on syntax; mermaid graphs are new
+
+### What I did
+
+### An open question
+
+### What I think now
+
+## 3 Unit tests
+
+<!-- Writing tests: what to test, arrange-act-assert, fixtures, parametrize, coverage and what it does not show. -->
+
+### What I did
+
+### An open question
+
+### What I think now
+
+## 4 TDD
+
+<!-- Test-driven development: red, green, refactor, and what it did to your code and the way you worked. -->
+
+### What I did
+
+### An open question
+
+### What I think now
+
+## 5 Code that is hard to test
+
+<!--
+Code that was not written to be tested: what made it hard (input, output, randomness, time, globals),
+characterisation tests, seams, test doubles and monkeypatch.
+-->
+
+### What I did
+
+### An open question
+
+### What I think now
+
+## 6 Clean code
+
+<!-- Names, functions, structure, smells and refactorings: the code you made cleaner, and the rules you broke. -->
+
+### What I did
+
+### An open question
+
+### What I think now
+
+## 7 Metrics
+
+<!-- The numbers from ruff, radon, complexipy and coverage: what they showed, and what they did not. -->
+
+### What I did
+
+### An open question
+
+### What I think now
+
+## 8 Teamwork in Assignment 2
+
+<!--
+What you saw of your own and your group's work: what was hard or a challenge, in the code and between you, and a
+part of your own work you are pleased with. From your diary and the group's history.
+-->
+
+## 9 My own refactoring
+
+<!--
+A small refactoring of your own, in this repo: the code before, the tests you put around it first, the steps, and
+the code after, measured before and after. Link the commits, and the tags before and after.
+-->
+
+## 10 The whole quiz
+
+<!--
+For grade 4 and 5: the rest of the quiz after chapter 9, under test and refactored, both bugs fixed test first,
+measured before and after. If you aim for grade 3, write "Not done." here.
+-->
+
+## 11 What I think clean code is, version 2
+
+<!--
+Written last. What you think clean code is now, set next to version 1: what changed, what did not, and why. Point to
+the chapters that changed your mind.
+-->
+
+## 12 References
+
+<!-- The sources you refer to in the text: at least one from the course and one from outside it. -->
