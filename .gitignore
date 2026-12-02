@@ -16,6 +16,7 @@ dist/
 htmlcov/
 
 # Editors and OS
+.vscode/
 .idea/
 .DS_Store
 
