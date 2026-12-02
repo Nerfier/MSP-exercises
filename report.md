@@ -65,7 +65,17 @@ Which helped you, which got in your way, and which would you keep in your next p
 
 ### What I did
 
+- create unit testing methods
+- used pytest.mark and pytes.fixture
+- achieved 100% coverage through all the tests
+- just because every line was run does not mean there is not unexpected / unwanted behavior
+- the lines are covered in seperate iterations i.e, different context determines if behavior is correct
+- 100% coverage only checks basic code and edge-cases; high-coverage still better tho
+- could test for negative numbers on the dice; goal is infinite
+([`6e820ea`](https://github.com/Nerfier/MSP-exercises/commit/6e820eadc035b919087ee68b65da9da9be0b8fb7))
+
 ### An open question
+How do you handle tests for large programs; This small game already took so many tests and doesn't even cover everything. How do you know what you should test for best efficiency?
 
 ### What I think now
 
