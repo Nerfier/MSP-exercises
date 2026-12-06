@@ -80,3 +80,13 @@ def test_rolls_until_the_limit_then_holds(game, fake_die):
 
     assert game.scores["Ada"] == 22
     assert game.player == "Bo"
+
+
+@pytest.mark.xfail(strict=True, reason="Doesn't check if the turn ends yet.")
+def test_stops_on_a_1(game, fake_die):
+    game.die = fake_die(5, 1)
+
+    play_turn(game, HoldAt())
+
+    assert game.scores["Ada"] == 0
+    assert game.player == "Bo"
