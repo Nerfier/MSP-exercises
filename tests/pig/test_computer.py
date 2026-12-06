@@ -89,3 +89,12 @@ def test_stops_on_a_1(game, fake_die):
 
     assert game.scores["Ada"] == 0
     assert game.player == "Bo"
+
+
+@pytest.mark.xfail(strict=True, reason="The method doesn't return anything")
+def test_returns_the_values_rolled(game, fake_die):
+    game.die = fake_die(6, 6, 6, 4)
+
+    values = play_turn(game, HoldAt())
+
+    assert values == [6, 6, 6, 4]
