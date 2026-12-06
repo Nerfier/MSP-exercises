@@ -30,3 +30,10 @@ def game():
 
 def test_hold_at_20_rolls_when_the_turn_total_is_0(game):
     assert HoldAt(20).wants_to_roll(game)
+
+
+@pytest.mark.xfail(strict=True, reason="Hold at just returns true")
+def test_hold_at_20_holds_when_the_turn_total_is_20(game):
+    game.turn_total = 20
+
+    assert not HoldAt(20).wants_to_roll(game)
