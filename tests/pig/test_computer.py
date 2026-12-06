@@ -56,3 +56,12 @@ def test_limit_can_be_chosen(game, limit):
     hold = HoldAt(limit)
 
     assert hold.limit == limit and not hold.wants_to_roll(game)
+
+
+@pytest.mark.xfail(strict=True, reason="HoldAt doesn't look at the scores")
+def test_holds_below_the_limit_when_holding_wins_the_game(game):
+    game.goal = 100
+    game.scores[game.player] = 95
+    game.turn_total = 5
+
+    assert not HoldAt(20).wants_to_roll(game)
