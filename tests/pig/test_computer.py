@@ -45,6 +45,5 @@ def test_hold_at_20_rolls_when_total_is_under_limit_and_holds_when_above(game, t
     assert HoldAt(20).wants_to_roll(game) == (turn_total < 20)
 
 
-@pytest.mark.xfail(strict=True, reason="HoldAt needs a value for limit")
 def test_limit_is_20_by_default():
     assert HoldAt().limit == 20
