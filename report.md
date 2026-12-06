@@ -85,7 +85,40 @@ How do you handle tests for large programs; This small game already took so many
 
 ### What I did
 
+- Created a computer for the pig game from scratch
+- implemented it using TDD: 
+=>
+    - Red: Write test that will fail
+    - Green: Implement the least amount of code to make it work
+    - Refactor: refactor the code if needed
+    - Repeat
+- Was good to implement the wants_to_roll() method
+    - Each new test dictated logic that I had to implement to make it work
+    - end refactor cleaned up the code to be more readable
+
+Thougths
+- Good for step by step implementation and can healp make it easier to create logic
+- Red, green, refactor keeps the code base clean and dictates robust workflow to follow -> better for group projects ?
+- TDD sacrificices a lot of time to commiting and each step, i.e. there is a lot of overhead for every implementation
+    - Does not feel worth it for some things, e.g. the play_turn method
+    - Could have written that in 20 seconds with the requirements
+- Its said that a plus is having clear requirements already and go by there step by step; But I can also do that if I use the requirements withought the three step structure;
+- The requirements needed before are a good habit it enforces
+- But it is just too slow I think; better to implement based on the requirements and then test for edge-cases or behavior in general
+
+
+*Where did the tests decide the design: the names, the parameters, the split into `HoldAt` and `play_turn?`*
+- Its not the tests themselves that dictated the structure but the predetermined reqs.
+--
+- The steps weren't too large; If that was the case just break it up into smaller steps
+*Comparison to code first*
+- I like code a lot more because writing all the tests and then commiting when you know it fails feels slugish and unnesseccary
+- The structure it imposes on the code is good and it guarantees behaviour that you expect and want
+- Still not worth it though imho
+
 ### An open question
+
+Is there a compromise method where you do a test first approach but decrease the overhead time needed to commit etc.; Maybe first write down a list of reqs.: and try to follow that step by step; Though that is kind off the same thing as TDD without commiting each time.
 
 ### What I think now
 
