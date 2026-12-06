@@ -22,7 +22,12 @@ class HoldAt:
 
 
 def play_turn(game, strategy):
+    values = []
+
     while strategy.wants_to_roll(game):
-        if game.roll() == 1:
-            return
+        values.append(game.roll())
+        if values[-1] == 1:
+            return values
+
     game.hold()
+    return values
