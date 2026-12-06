@@ -18,7 +18,7 @@
 
 import pytest
 
-from pig.computer import HoldAt
+from pig.computer import HoldAt, play_turn
 from pig.game import PigGame
 
 
@@ -71,3 +71,13 @@ def test_rolls_when_holding_is_one_short_of_winning(game, score, turn_total):
     game.turn_total = turn_total
 
     assert HoldAt(20).wants_to_roll(game)
+
+
+@pytest.mark.xfail(strict=True, reason="play_turn does not play yet")
+def test_rolls_until_the_limit_then_holds(game, fake_die):
+    game.die = fake_die(6, 6, 6, 4)
+
+    play_turn(game, HoldAt(20))
+
+    assert game.scores["Ada"] == 22
+    assert game.player == "Bo"

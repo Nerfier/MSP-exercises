@@ -19,3 +19,7 @@ class HoldAt:
         return not self._holding_wins(game) and (
             not self._reached_the_limit(game) or self._one_short_of_winning(game)
         )
+
+
+def play_turn(game, strategy):
+    raise NotImplementedError
