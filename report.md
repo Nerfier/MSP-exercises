@@ -106,6 +106,7 @@ Thougths
 - The requirements needed before are a good habit it enforces
 - But it is just too slow I think; better to implement based on the requirements and then test for edge-cases or behavior in general
 
+([`0f084c6`](https://github.com/Nerfier/MSP-exercises/commit/0f084c6673ed385c4443d86ab5a28bfbf2709594))
 
 *Where did the tests decide the design: the names, the parameters, the split into `HoldAt` and `play_turn?`*
 - Its not the tests themselves that dictated the structure but the predetermined reqs.
