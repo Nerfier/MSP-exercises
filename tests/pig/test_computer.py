@@ -63,3 +63,12 @@ def test_holds_below_the_limit_when_holding_wins_the_game(game):
     game.turn_total = 5
 
     assert not HoldAt(20).wants_to_roll(game)
+
+
+@pytest.mark.xfail(strict=False, reason="HoldAt doesn't decide for that yet")
+@pytest.mark.parametrize(("score", "turn_total"), [(95, 4), (80, 19), (79, 20), (55, 44)])
+def test_rolls_when_holding_is_one_short_of_winning(game, score, turn_total):
+    game.scores[game.player] = score
+    game.turn_total = turn_total
+
+    assert HoldAt(20).wants_to_roll(game)
