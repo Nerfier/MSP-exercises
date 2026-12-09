@@ -132,7 +132,30 @@ characterisation tests, seams, test doubles and monkeypatch.
 
 ### What I did
 
+- Made characterization tests; CHeck what exisiting code does, not what it should do; For you to grasp the behaviour
+- Used monkeypatch: `sys.stdin` => `str[]`; Can replace snippets inside the code to make it easier to test, e.g. `radom.randint` => `lambda a, b: 5`
+- Get 100% coverage using characterization tests to ensure behaviiour and for checking later when refactoring
+- Add seams to make an point where you can test
+  - extract methods to test unit behaviour
+  - use paramters with default values to dependency inject user input
+  - inject fake dice with deterministic behaviour
+- From that you can build unit tests and refactor while ensuring behaviour stays the same but testability improves
+
+Which of the things that made the code hard to test was the hardest to get around, and which seam solved it?
+=>hardest was to imitiate user inputs; fixed first using monkeypatch, then using dependency injection
+
+Which characterisation tests would you keep now that the unit tests exist, and which would you delete? Why?
+=> Characterization tests are for understanding the code, so now that I understood it, technically they could all be migrated to unit tests; Though I probably would like to keep the core behavioru checks and maybe input sanitation checks ?
+
+When is monkeypatch the right tool, and when is it a sign that the code should change?
+=> Its probably a good sign to change the code when you use monkeypatch too much or the method seems to get too convoluted; Though this can also go the other way, i.e. having great testability, but achieving that by using 5 dependency injections into one method can really decrease readibilty; So a good middle should probably be good. 
+Dependency injection that is used a lot should be kept, but for things that you just quickly need to check / change; A monkeypatch is a good idea.
+
+([`c8ab461`](https://github.com/Nerfier/MSP-exercises/commit/c8ab461e3a502ac10c3bc48e6367bd1c5f483257))
+
 ### An open question
+
+Should characterization tests be kept afterwards or should they be migrated into unit tests? Because I now understand the code but they could be kept for others or myself in the future I guess? Because they could be migrated to unit tests.
 
 ### What I think now
 
