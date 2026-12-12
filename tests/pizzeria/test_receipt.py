@@ -6,7 +6,7 @@ order is a list of (pizza, size, extras).
 
 import pytest
 
-from pizzeria.receipt import receipt, calculate_pizza_price
+from pizzeria.receipt import calculate_pizza_price, receipt
 
 
 def line(text: str, amount: float) -> str:

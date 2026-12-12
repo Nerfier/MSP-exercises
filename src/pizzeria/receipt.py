@@ -13,10 +13,6 @@ DELIVERY_FEE = 49
 FREE_DELIVERY_FROM = 300
 
 STUDENT_DISCOUNT = 0.1  # -10%
-
-SIZE_SMALL_ADJUST = -0.2  # -20%
-SIZE_LARGE_ADJUST = 1  # +100%
-
 VAT_RATE = 0.12  # 12%
 
 MENU = {"margherita": 85, "vesuvio": 95, "funghi": 95, "capricciosa": 105, "quattro stagioni": 115}
