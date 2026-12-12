@@ -46,20 +46,17 @@ def receipt(order, student, delivery):
         receipt_rows.append(line("Student discount", -discount))
         total = subtotal - discount
     if delivery:
-        if total >= FREE_DELIVERY_FROM:
-            receipt_rows.append(line("Delivery", 0))
-        else:
-            receipt_rows.append(line("Delivery", DELIVERY_FEE))
-            total = total + DELIVERY_FEE
+        fee = delivery_fee(total)
+        total += fee
+        receipt_rows.append(line("Delivery", fee))
     receipt_rows.append("=" * (TEXT_WIDTH + AMOUNT_WIDTH))
     receipt_rows.append(line("Total", total))
     receipt_rows.append(line("of which VAT", (total - total / (1 + VAT_RATE))))
     return "\n".join(receipt_rows)
 
 
-def line(text, amount):
-    """Return a line of the receipt: the text, then the amount, right-aligned"""
-    return text.ljust(TEXT_WIDTH) + f"{amount:{AMOUNT_WIDTH}.2f}"
+def delivery_fee(total):
+    return 0 if total >= FREE_DELIVERY_FROM else DELIVERY_FEE
 
 
 def pizza_price(pizza, size):
@@ -71,3 +68,8 @@ def pizza_price(pizza, size):
     amount = amount * SIZE_FACTORS.get(size, 1)
 
     return amount
+
+
+def line(text, amount):
+    """Return a line of the receipt: the text, then the amount, right-aligned"""
+    return text.ljust(TEXT_WIDTH) + f"{amount:{AMOUNT_WIDTH}.2f}"
