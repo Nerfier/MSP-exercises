@@ -22,27 +22,43 @@ SIZE_FACTORS = {"small": 0.8, "medium": 1, "family": 2}
 
 def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
-    receipt_rows = []
+
+    # Calculate total, delivery, and discount values
     subtotal = 0
+    pizzas = []
     for pizza, size, extras in order:
         price = pizza_price(pizza, size)
         extra_price = extras_price(size, extras)
-        subtotal = subtotal + price + extra_price
-        receipt_rows.extend(pizza_lines(pizza, size, extras, price, extra_price))
-    receipt_rows.append("-" * (TEXT_WIDTH + AMOUNT_WIDTH))
-    receipt_rows.append(line("Subtotal", subtotal))
-    total = subtotal
+        subtotal += price + extra_price
+        pizzas.append((pizza, size, extras, price, extra_price))
+
+    discount = 0
     if student and subtotal > 0:
         discount = subtotal * STUDENT_DISCOUNT
-        receipt_rows.append(line("Student discount", -discount))
-        total = subtotal - discount
+    total = subtotal - discount
+
+    fee = 0
     if delivery:
         fee = delivery_fee(total)
-        total += fee
+    total += fee
+
+    # Create receipt lines from calculated values
+    receipt_rows = []
+    for pizza, size, extras, price, extra_price in pizzas:
+        receipt_rows.extend(pizza_lines(pizza, size, extras, price, extra_price))
+
+    receipt_rows.append("-" * (TEXT_WIDTH + AMOUNT_WIDTH))
+    receipt_rows.append(line("Subtotal", subtotal))
+
+    if student and subtotal > 0:
+        receipt_rows.append(line("Student discount", -discount))
+    if delivery:
         receipt_rows.append(line("Delivery", fee))
+
     receipt_rows.append("=" * (TEXT_WIDTH + AMOUNT_WIDTH))
     receipt_rows.append(line("Total", total))
     receipt_rows.append(line("of which VAT", vat_included(total)))
+
     return "\n".join(receipt_rows)
 
 
