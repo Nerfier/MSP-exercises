@@ -26,14 +26,7 @@ def receipt(order, student, delivery):
     subtotal = 0
     for pizza, size, extras in order:
         price = pizza_price(pizza, size)
-        extra_price = 0
-        for extra in extras:
-            if extra == "prosciutto" or extra == "bufala":
-                extra_price += EXTRA_EXPENSIVE
-            else:
-                extra_price += EXTRA_NORMAL
-        if size == "family":
-            extra_price = extra_price * 2
+        extra_price = extras_price(size, extras)
         receipt_rows.append(line(f"{size.capitalize()} {pizza}", (price + extra_price)))
         if len(extras) > 0:
             receipt_rows.append("  + " + ", ".join(extras))
@@ -57,6 +50,22 @@ def receipt(order, student, delivery):
 
 def delivery_fee(total):
     return 0 if total >= FREE_DELIVERY_FROM else DELIVERY_FEE
+
+
+def extras_price(size, extras):
+    """Return the price of all the extras combined; double if family size"""
+    price = 0
+
+    for extra in extras:
+        if extra == "prosciutto" or extra == "bufala":
+            price += EXTRA_EXPENSIVE
+        else:
+            price += EXTRA_NORMAL
+
+    if size == "family":
+        price *= SIZE_FACTORS.get("family", 2)
+
+    return price
 
 
 def pizza_price(pizza, size):
