@@ -9,21 +9,21 @@ def receipt(order, student, delivery):
     receipt_rows = []
     subtotal = 0
     # order is a list of (pizza, size, extras)
-    for pizza in order:
-        pizza_price = price(pizza[0], pizza[1])
+    for pizza, size, extras in order:
+        pizza_price = price(pizza, size)
         extra_price = 0
-        for extra_topping in pizza[2]:
-            if extra_topping == "prosciutto" or extra_topping == "bufala":
+        for extra in extras:
+            if extra == "prosciutto" or extra == "bufala":
                 extra_price += 25
             else:
                 extra_price += 10
-        if pizza[1] == "family":
+        if size == "family":
             extra_price = extra_price * 2
         receipt_rows.append(
-            (pizza[1].capitalize() + " " + pizza[0]).ljust(28) + f"{pizza_price + extra_price:8.2f}"
+            (size.capitalize() + " " + pizza).ljust(28) + f"{pizza_price + extra_price:8.2f}"
         )
-        if len(pizza[2]) > 0:
-            receipt_rows.append("  + " + ", ".join(pizza[2]))
+        if len(extras) > 0:
+            receipt_rows.append("  + " + ", ".join(extras))
         subtotal = subtotal + pizza_price + extra_price
     receipt_rows.append("-" * 36)
     receipt_rows.append("Subtotal".ljust(28) + f"{subtotal:8.2f}")
