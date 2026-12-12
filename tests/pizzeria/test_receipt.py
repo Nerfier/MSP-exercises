@@ -6,7 +6,7 @@ order is a list of (pizza, size, extras).
 
 import pytest
 
-from pizzeria.receipt import calculate_pizza_price, receipt
+from pizzeria.receipt import pizza_price, receipt
 
 
 def line(text: str, amount: float) -> str:
@@ -172,4 +172,4 @@ def test_the_total_includes_12_percent_vat():
     ],
 )
 def test_calculate_pizza_price_applies_size_factor(size, factor):
-    assert calculate_pizza_price("margherita", size) == 85 * factor
+    assert pizza_price("margherita", size) == 85 * factor

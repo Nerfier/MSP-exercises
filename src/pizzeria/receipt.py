@@ -25,7 +25,7 @@ def receipt(order, student, delivery):
     receipt_rows = []
     subtotal = 0
     for pizza, size, extras in order:
-        pizza_price = calculate_pizza_price(pizza, size)
+        price = pizza_price(pizza, size)
         extra_price = 0
         for extra in extras:
             if extra == "prosciutto" or extra == "bufala":
@@ -34,10 +34,10 @@ def receipt(order, student, delivery):
                 extra_price += EXTRA_NORMAL
         if size == "family":
             extra_price = extra_price * 2
-        receipt_rows.append(line(f"{size.capitalize()} {pizza}", (pizza_price + extra_price)))
+        receipt_rows.append(line(f"{size.capitalize()} {pizza}", (price + extra_price)))
         if len(extras) > 0:
             receipt_rows.append("  + " + ", ".join(extras))
-        subtotal = subtotal + pizza_price + extra_price
+        subtotal = subtotal + price + extra_price
     receipt_rows.append("-" * (TEXT_WIDTH + AMOUNT_WIDTH))
     receipt_rows.append(line("Subtotal", subtotal))
     total = subtotal
@@ -62,7 +62,7 @@ def line(text, amount):
     return text.ljust(TEXT_WIDTH) + f"{amount:{AMOUNT_WIDTH}.2f}"
 
 
-def calculate_pizza_price(pizza, size):
+def pizza_price(pizza, size):
     """Return the price of a pizza."""
     amount = MENU.get(pizza)
     if amount is None:
