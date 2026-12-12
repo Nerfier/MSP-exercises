@@ -3,6 +3,9 @@
 It works, and it has tests. It was also written in a hurry, the night before the opening.
 """
 
+TEXT_WIDTH = 28
+AMOUNT_WIDTH = 8
+
 DELIVERY_FEE = 49
 FREE_DELIVERY_FROM = 300
 
@@ -22,27 +25,30 @@ def receipt(order, student, delivery):
         if size == "family":
             extra_price = extra_price * 2
         receipt_rows.append(
-            (size.capitalize() + " " + pizza).ljust(28) + f"{pizza_price + extra_price:8.2f}"
+            (size.capitalize() + " " + pizza).ljust(TEXT_WIDTH)
+            + f"{pizza_price + extra_price:{AMOUNT_WIDTH}.2f}"
         )
         if len(extras) > 0:
             receipt_rows.append("  + " + ", ".join(extras))
         subtotal = subtotal + pizza_price + extra_price
     receipt_rows.append("-" * 36)
-    receipt_rows.append("Subtotal".ljust(28) + f"{subtotal:8.2f}")
+    receipt_rows.append("Subtotal".ljust(TEXT_WIDTH) + f"{subtotal:{AMOUNT_WIDTH}.2f}")
     total = subtotal
     if student and subtotal > 0:
         discount = subtotal * 0.1
-        receipt_rows.append("Student discount".ljust(28) + f"{-discount:8.2f}")
+        receipt_rows.append("Student discount".ljust(TEXT_WIDTH) + f"{-discount:{AMOUNT_WIDTH}.2f}")
         total = subtotal - discount
     if delivery:
         if total >= FREE_DELIVERY_FROM:
-            receipt_rows.append("Delivery".ljust(28) + f"{0:8.2f}")
+            receipt_rows.append("Delivery".ljust(TEXT_WIDTH) + f"{0:{AMOUNT_WIDTH}.2f}")
         else:
-            receipt_rows.append("Delivery".ljust(28) + f"{49:8.2f}")
+            receipt_rows.append("Delivery".ljust(TEXT_WIDTH) + f"{49:{AMOUNT_WIDTH}.2f}")
             total = total + DELIVERY_FEE
     receipt_rows.append("=" * 36)
-    receipt_rows.append("Total".ljust(28) + f"{total:8.2f}")
-    receipt_rows.append("of which VAT".ljust(28) + f"{total - total / 1.12:8.2f}")
+    receipt_rows.append("Total".ljust(TEXT_WIDTH) + f"{total:{AMOUNT_WIDTH}.2f}")
+    receipt_rows.append(
+        "of which VAT".ljust(TEXT_WIDTH) + f"{total - total / 1.12:{AMOUNT_WIDTH}.2f}"
+    )
     return "\n".join(receipt_rows)
 
 
