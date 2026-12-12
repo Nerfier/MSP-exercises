@@ -44,8 +44,12 @@ def receipt(order, student, delivery):
         receipt_rows.append(line("Delivery", fee))
     receipt_rows.append("=" * (TEXT_WIDTH + AMOUNT_WIDTH))
     receipt_rows.append(line("Total", total))
-    receipt_rows.append(line("of which VAT", (total - total / (1 + VAT_RATE))))
+    receipt_rows.append(line("of which VAT", vat_included(total)))
     return "\n".join(receipt_rows)
+
+
+def vat_included(total):
+    return total - total / (1 + VAT_RATE)
 
 
 def delivery_fee(total):
