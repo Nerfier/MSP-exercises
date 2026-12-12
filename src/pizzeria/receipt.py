@@ -19,6 +19,10 @@ SIZE_LARGE_ADJUST = 1  # +100%
 
 VAT_RATE = 0.12  # 12%
 
+MENU = {"margherita": 85, "vesuvio": 95, "funghi": 95, "capricciosa": 105, "quattro stagioni": 115}
+
+SIZE_FACTORS = {"small": 0.8, "medium": 1, "family": 2}
+
 
 def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
@@ -64,18 +68,10 @@ def line(text, amount):
 
 def calculate_pizza_price(pizza, size):
     """Return the price of a pizza."""
-    if pizza == "margherita":
-        amount = 85
-    elif pizza == "vesuvio" or pizza == "funghi":
-        amount = 95
-    elif pizza == "capricciosa":
-        amount = 105
-    elif pizza == "quattro stagioni":
-        amount = 115
-    else:
+    amount = MENU.get(pizza)
+    if amount is None:
         raise ValueError("No such pizza: " + pizza)
-    if size == "small":
-        amount = amount * (1 + SIZE_SMALL_ADJUST)
-    elif size == "family":
-        amount = amount * (1 + SIZE_LARGE_ADJUST)
+
+    amount = amount * SIZE_FACTORS.get(size, 1)
+
     return amount
