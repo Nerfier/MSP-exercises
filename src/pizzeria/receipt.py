@@ -34,32 +34,32 @@ def receipt(order, student, delivery):
                 extra_price += EXTRA_NORMAL
         if size == "family":
             extra_price = extra_price * 2
-        receipt_rows.append(
-            (size.capitalize() + " " + pizza).ljust(TEXT_WIDTH)
-            + f"{pizza_price + extra_price:{AMOUNT_WIDTH}.2f}"
-        )
+        receipt_rows.append(line(f"{size.capitalize()} {pizza}", (pizza_price + extra_price)))
         if len(extras) > 0:
             receipt_rows.append("  + " + ", ".join(extras))
         subtotal = subtotal + pizza_price + extra_price
     receipt_rows.append("-" * (TEXT_WIDTH + AMOUNT_WIDTH))
-    receipt_rows.append("Subtotal".ljust(TEXT_WIDTH) + f"{subtotal:{AMOUNT_WIDTH}.2f}")
+    receipt_rows.append(line("Subtotal", subtotal))
     total = subtotal
     if student and subtotal > 0:
         discount = subtotal * STUDENT_DISCOUNT
-        receipt_rows.append("Student discount".ljust(TEXT_WIDTH) + f"{-discount:{AMOUNT_WIDTH}.2f}")
+        receipt_rows.append(line("Student discount", -discount))
         total = subtotal - discount
     if delivery:
         if total >= FREE_DELIVERY_FROM:
-            receipt_rows.append("Delivery".ljust(TEXT_WIDTH) + f"{0:{AMOUNT_WIDTH}.2f}")
+            receipt_rows.append(line("Delivery", 0))
         else:
-            receipt_rows.append("Delivery".ljust(TEXT_WIDTH) + f"{49:{AMOUNT_WIDTH}.2f}")
+            receipt_rows.append(line("Delivery", DELIVERY_FEE))
             total = total + DELIVERY_FEE
     receipt_rows.append("=" * (TEXT_WIDTH + AMOUNT_WIDTH))
-    receipt_rows.append("Total".ljust(TEXT_WIDTH) + f"{total:{AMOUNT_WIDTH}.2f}")
-    receipt_rows.append(
-        "of which VAT".ljust(TEXT_WIDTH) + f"{total - total / (1 + VAT_RATE):{AMOUNT_WIDTH}.2f}"
-    )
+    receipt_rows.append(line("Total", total))
+    receipt_rows.append(line("of which VAT", (total - total / (1 + VAT_RATE))))
     return "\n".join(receipt_rows)
+
+
+def line(text, amount):
+    """Return a line of the receipt: the text, then the amount, right-aligned"""
+    return text.ljust(TEXT_WIDTH) + f"{amount:{AMOUNT_WIDTH}.2f}"
 
 
 def calculate_pizza_price(pizza, size):
