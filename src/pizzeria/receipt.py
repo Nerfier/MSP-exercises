@@ -6,8 +6,13 @@ It works, and it has tests. It was also written in a hurry, the night before the
 TEXT_WIDTH = 28
 AMOUNT_WIDTH = 8
 
+EXTRA_EXPENSIVE = 25
+EXTRA_NORMAL = 10
+
 DELIVERY_FEE = 49
 FREE_DELIVERY_FROM = 300
+
+STUDENT_DISCOUNT = 0.1  # -10%
 
 SIZE_SMALL_ADJUST = -0.2  # -20%
 SIZE_LARGE_ADJUST = 1  # +100%
@@ -24,9 +29,9 @@ def receipt(order, student, delivery):
         extra_price = 0
         for extra in extras:
             if extra == "prosciutto" or extra == "bufala":
-                extra_price += 25
+                extra_price += EXTRA_EXPENSIVE
             else:
-                extra_price += 10
+                extra_price += EXTRA_NORMAL
         if size == "family":
             extra_price = extra_price * 2
         receipt_rows.append(
@@ -40,7 +45,7 @@ def receipt(order, student, delivery):
     receipt_rows.append("Subtotal".ljust(TEXT_WIDTH) + f"{subtotal:{AMOUNT_WIDTH}.2f}")
     total = subtotal
     if student and subtotal > 0:
-        discount = subtotal * 0.1
+        discount = subtotal * STUDENT_DISCOUNT
         receipt_rows.append("Student discount".ljust(TEXT_WIDTH) + f"{-discount:{AMOUNT_WIDTH}.2f}")
         total = subtotal - discount
     if delivery:
