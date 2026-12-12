@@ -10,7 +10,7 @@ def receipt(order, student, delivery):
     subtotal = 0
     # order is a list of (pizza, size, extras)
     for pizza, size, extras in order:
-        pizza_price = price(pizza, size)
+        pizza_price = calculate_pizza_price(pizza, size)
         extra_price = 0
         for extra in extras:
             if extra == "prosciutto" or extra == "bufala":
@@ -45,21 +45,21 @@ def receipt(order, student, delivery):
     return "\n".join(receipt_rows)
 
 
-def price(n, s):
+def calculate_pizza_price(pizza, size):
     """Return the price of a pizza."""
-    if n == "margherita":
-        x = 85
-    elif n == "vesuvio" or n == "funghi":
-        x = 95
-    elif n == "capricciosa":
-        x = 105
-    elif n == "quattro stagioni":
-        x = 115
+    if pizza == "margherita":
+        amount = 85
+    elif pizza == "vesuvio" or pizza == "funghi":
+        amount = 95
+    elif pizza == "capricciosa":
+        amount = 105
+    elif pizza == "quattro stagioni":
+        amount = 115
     else:
-        raise ValueError("No such pizza: " + n)
-    if s == "small":
-        x = x * 0.8
-    elif s == "family":
-        x = x * 2
+        raise ValueError("No such pizza: " + pizza)
+    if size == "small":
+        amount = amount * 0.8
+    elif size == "family":
+        amount = amount * 2
     # x = x * 1.25 for the big one, if we get bigger boxes
-    return x
+    return amount
