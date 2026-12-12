@@ -31,7 +31,7 @@ def receipt(order, student, delivery):
         if len(extras) > 0:
             receipt_rows.append("  + " + ", ".join(extras))
         subtotal = subtotal + pizza_price + extra_price
-    receipt_rows.append("-" * 36)
+    receipt_rows.append("-" * (TEXT_WIDTH + AMOUNT_WIDTH))
     receipt_rows.append("Subtotal".ljust(TEXT_WIDTH) + f"{subtotal:{AMOUNT_WIDTH}.2f}")
     total = subtotal
     if student and subtotal > 0:
@@ -44,7 +44,7 @@ def receipt(order, student, delivery):
         else:
             receipt_rows.append("Delivery".ljust(TEXT_WIDTH) + f"{49:{AMOUNT_WIDTH}.2f}")
             total = total + DELIVERY_FEE
-    receipt_rows.append("=" * 36)
+    receipt_rows.append("=" * (TEXT_WIDTH + AMOUNT_WIDTH))
     receipt_rows.append("Total".ljust(TEXT_WIDTH) + f"{total:{AMOUNT_WIDTH}.2f}")
     receipt_rows.append(
         "of which VAT".ljust(TEXT_WIDTH) + f"{total - total / 1.12:{AMOUNT_WIDTH}.2f}"
