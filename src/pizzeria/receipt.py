@@ -9,6 +9,11 @@ AMOUNT_WIDTH = 8
 DELIVERY_FEE = 49
 FREE_DELIVERY_FROM = 300
 
+SIZE_SMALL_ADJUST = -0.2  # -20%
+SIZE_LARGE_ADJUST = 1  # +100%
+
+VAT_RATE = 0.12  # 12%
+
 
 def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
@@ -47,7 +52,7 @@ def receipt(order, student, delivery):
     receipt_rows.append("=" * (TEXT_WIDTH + AMOUNT_WIDTH))
     receipt_rows.append("Total".ljust(TEXT_WIDTH) + f"{total:{AMOUNT_WIDTH}.2f}")
     receipt_rows.append(
-        "of which VAT".ljust(TEXT_WIDTH) + f"{total - total / 1.12:{AMOUNT_WIDTH}.2f}"
+        "of which VAT".ljust(TEXT_WIDTH) + f"{total - total / (1 + VAT_RATE):{AMOUNT_WIDTH}.2f}"
     )
     return "\n".join(receipt_rows)
 
@@ -65,7 +70,7 @@ def calculate_pizza_price(pizza, size):
     else:
         raise ValueError("No such pizza: " + pizza)
     if size == "small":
-        amount = amount * 0.8
+        amount = amount * (1 + SIZE_SMALL_ADJUST)
     elif size == "family":
-        amount = amount * 2
+        amount = amount * (1 + SIZE_LARGE_ADJUST)
     return amount
