@@ -27,10 +27,8 @@ def receipt(order, student, delivery):
     for pizza, size, extras in order:
         price = pizza_price(pizza, size)
         extra_price = extras_price(size, extras)
-        receipt_rows.append(line(f"{size.capitalize()} {pizza}", (price + extra_price)))
-        if len(extras) > 0:
-            receipt_rows.append("  + " + ", ".join(extras))
         subtotal = subtotal + price + extra_price
+        receipt_rows.extend(pizza_lines(pizza, size, extras, price, extra_price))
     receipt_rows.append("-" * (TEXT_WIDTH + AMOUNT_WIDTH))
     receipt_rows.append(line("Subtotal", subtotal))
     total = subtotal
@@ -49,10 +47,12 @@ def receipt(order, student, delivery):
 
 
 def vat_included(total):
+    """Returns the vat portion of a total"""
     return total - total / (1 + VAT_RATE)
 
 
 def delivery_fee(total):
+    """Return the delivery fee or 0 if delivery is free"""
     return 0 if total >= FREE_DELIVERY_FROM else DELIVERY_FEE
 
 
@@ -81,6 +81,17 @@ def pizza_price(pizza, size):
     amount = amount * SIZE_FACTORS.get(size, 1)
 
     return amount
+
+
+def pizza_lines(pizza, size, extras, price, extra_price):
+    """Returns an array of formatted pizza lines for the receipt"""
+    receipt_rows = []
+
+    receipt_rows.append(line(f"{size.capitalize()} {pizza}", (price + extra_price)))
+    if len(extras) > 0:
+        receipt_rows.append("  + " + ", ".join(extras))
+
+    return receipt_rows
 
 
 def line(text, amount):
