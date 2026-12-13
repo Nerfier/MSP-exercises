@@ -164,8 +164,38 @@ Should characterization tests be kept afterwards or should they be migrated into
 <!-- Names, functions, structure, smells and refactorings: the code you made cleaner, and the rules you broke. -->
 
 ### What I did
+- Search through code for smells
+- Found a lot of mysterious names and magic numbers
+- Also long function and conditionals
+- Refactored smells step by step
+  - First renaming; Then magic numbers extraction
+  - code duplicates into function
+  - then conditional into map lookup
+  - extracted methods out of long receipt()
+  - split receipt() into calc and format part
+- Also did not change primitive obsession smell, i.e the order being a list of strings, because too much work -> change tests, business logic etc.
+
+- Renaming the variables and unpacking the tuples was the best step for readability; The rest also helped but having cryptic names is the greates hindrance
+- Smallest difference was made by changing repeated conditionals into dict lookup in terms of readability
+
+- Had a few steps go red
+  - When renaming `t` => `total` and `subtotal` because of splitting into two variables there were some overlooks
+- Also when splitting receipt() into calculation and formatting; forgot to make if statements for delivery and discount also during formatting; As it shouldn't be added if there are none
+- I did undo at first when I didn't know what causes the bugs, then implemented step by step while checking for tests; Then when it failed I debugged
+
+- I added one test because I thpought it wasn't covered but now I am not sure anymore; it was the for `pizza_price()`, where the size factor wasn't necessarily checked. 
+
+
+
+- Which refactoring made the biggest difference to how easy the code is to read? Which made the smallest?
+- Did a step ever go red? What had you missed, and did you undo or debug?
+- Where did the tests not protect you, and how did you notice?
+
+([`aa45ce2`](https://github.com/Nerfier/MSP-exercises/commit/aa45ce2d1cbc231870c6e68d19f50ed78d8d0405))
 
 ### An open question
+
+Even though I believe it is now more readable, testable and better structured, I think I added, relatively seen, a lot of code; There should be a threshold where having a program so small or uncommonly used that it is not worth the effort to refactor all the smells ?
 
 ### What I think now
 
