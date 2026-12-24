@@ -17,6 +17,7 @@ htmlcov/
 
 # Editors and OS
 .idea/
+.vscode/
 .DS_Store
 
 # The quiz's highscore list, written where you run it
