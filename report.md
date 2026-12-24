@@ -65,7 +65,17 @@ Which helped you, which got in your way, and which would you keep in your next p
 
 ### What I did
 
+- create unit testing methods
+- used pytest.mark and pytes.fixture
+- achieved 100% coverage through all the tests
+- just because every line was run does not mean there is not unexpected / unwanted behavior
+- the lines are covered in seperate iterations i.e, different context determines if behavior is correct
+- 100% coverage only checks basic code and edge-cases; high-coverage still better tho
+- could test for negative numbers on the dice; goal is infinite
+([`6e820ea`](https://github.com/Nerfier/MSP-exercises/commit/6e820eadc035b919087ee68b65da9da9be0b8fb7))
+
 ### An open question
+How do you handle tests for large programs; This small game already took so many tests and doesn't even cover everything. How do you know what you should test for best efficiency?
 
 ### What I think now
 
@@ -75,7 +85,41 @@ Which helped you, which got in your way, and which would you keep in your next p
 
 ### What I did
 
+- Created a computer for the pig game from scratch
+- implemented it using TDD: 
+=>
+    - Red: Write test that will fail
+    - Green: Implement the least amount of code to make it work
+    - Refactor: refactor the code if needed
+    - Repeat
+- Was good to implement the wants_to_roll() method
+    - Each new test dictated logic that I had to implement to make it work
+    - end refactor cleaned up the code to be more readable
+
+Thougths
+- Good for step by step implementation and can healp make it easier to create logic
+- Red, green, refactor keeps the code base clean and dictates robust workflow to follow -> better for group projects ?
+- TDD sacrificices a lot of time to commiting and each step, i.e. there is a lot of overhead for every implementation
+    - Does not feel worth it for some things, e.g. the play_turn method
+    - Could have written that in 20 seconds with the requirements
+- Its said that a plus is having clear requirements already and go by there step by step; But I can also do that if I use the requirements withought the three step structure;
+- The requirements needed before are a good habit it enforces
+- But it is just too slow I think; better to implement based on the requirements and then test for edge-cases or behavior in general
+
+([`0f084c6`](https://github.com/Nerfier/MSP-exercises/commit/0f084c6673ed385c4443d86ab5a28bfbf2709594))
+
+*Where did the tests decide the design: the names, the parameters, the split into `HoldAt` and `play_turn?`*
+- Its not the tests themselves that dictated the structure but the predetermined reqs.
+--
+- The steps weren't too large; If that was the case just break it up into smaller steps
+*Comparison to code first*
+- I like code a lot more because writing all the tests and then commiting when you know it fails feels slugish and unnesseccary
+- The structure it imposes on the code is good and it guarantees behaviour that you expect and want
+- Still not worth it though imho
+
 ### An open question
+
+Is there a compromise method where you do a test first approach but decrease the overhead time needed to commit etc.; Maybe first write down a list of reqs.: and try to follow that step by step; Though that is kind off the same thing as TDD without commiting each time.
 
 ### What I think now
 
@@ -88,7 +132,30 @@ characterisation tests, seams, test doubles and monkeypatch.
 
 ### What I did
 
+- Made characterization tests; CHeck what exisiting code does, not what it should do; For you to grasp the behaviour
+- Used monkeypatch: `sys.stdin` => `str[]`; Can replace snippets inside the code to make it easier to test, e.g. `radom.randint` => `lambda a, b: 5`
+- Get 100% coverage using characterization tests to ensure behaviiour and for checking later when refactoring
+- Add seams to make an point where you can test
+  - extract methods to test unit behaviour
+  - use paramters with default values to dependency inject user input
+  - inject fake dice with deterministic behaviour
+- From that you can build unit tests and refactor while ensuring behaviour stays the same but testability improves
+
+Which of the things that made the code hard to test was the hardest to get around, and which seam solved it?
+=>hardest was to imitiate user inputs; fixed first using monkeypatch, then using dependency injection
+
+Which characterisation tests would you keep now that the unit tests exist, and which would you delete? Why?
+=> Characterization tests are for understanding the code, so now that I understood it, technically they could all be migrated to unit tests; Though I probably would like to keep the core behavioru checks and maybe input sanitation checks ?
+
+When is monkeypatch the right tool, and when is it a sign that the code should change?
+=> Its probably a good sign to change the code when you use monkeypatch too much or the method seems to get too convoluted; Though this can also go the other way, i.e. having great testability, but achieving that by using 5 dependency injections into one method can really decrease readibilty; So a good middle should probably be good. 
+Dependency injection that is used a lot should be kept, but for things that you just quickly need to check / change; A monkeypatch is a good idea.
+
+([`c8ab461`](https://github.com/Nerfier/MSP-exercises/commit/c8ab461e3a502ac10c3bc48e6367bd1c5f483257))
+
 ### An open question
+
+Should characterization tests be kept afterwards or should they be migrated into unit tests? Because I now understand the code but they could be kept for others or myself in the future I guess? Because they could be migrated to unit tests.
 
 ### What I think now
 
@@ -97,8 +164,38 @@ characterisation tests, seams, test doubles and monkeypatch.
 <!-- Names, functions, structure, smells and refactorings: the code you made cleaner, and the rules you broke. -->
 
 ### What I did
+- Search through code for smells
+- Found a lot of mysterious names and magic numbers
+- Also long function and conditionals
+- Refactored smells step by step
+  - First renaming; Then magic numbers extraction
+  - code duplicates into function
+  - then conditional into map lookup
+  - extracted methods out of long receipt()
+  - split receipt() into calc and format part
+- Also did not change primitive obsession smell, i.e the order being a list of strings, because too much work -> change tests, business logic etc.
+
+- Renaming the variables and unpacking the tuples was the best step for readability; The rest also helped but having cryptic names is the greates hindrance
+- Smallest difference was made by changing repeated conditionals into dict lookup in terms of readability
+
+- Had a few steps go red
+  - When renaming `t` => `total` and `subtotal` because of splitting into two variables there were some overlooks
+- Also when splitting receipt() into calculation and formatting; forgot to make if statements for delivery and discount also during formatting; As it shouldn't be added if there are none
+- I did undo at first when I didn't know what causes the bugs, then implemented step by step while checking for tests; Then when it failed I debugged
+
+- I added one test because I thpought it wasn't covered but now I am not sure anymore; it was the for `pizza_price()`, where the size factor wasn't necessarily checked. 
+
+
+
+- Which refactoring made the biggest difference to how easy the code is to read? Which made the smallest?
+- Did a step ever go red? What had you missed, and did you undo or debug?
+- Where did the tests not protect you, and how did you notice?
+
+([`aa45ce2`](https://github.com/Nerfier/MSP-exercises/commit/aa45ce2d1cbc231870c6e68d19f50ed78d8d0405))
 
 ### An open question
+
+Even though I believe it is now more readable, testable and better structured, I think I added, relatively seen, a lot of code; There should be a threshold where having a program so small or uncommonly used that it is not worth the effort to refactor all the smells ?
 
 ### What I think now
 
