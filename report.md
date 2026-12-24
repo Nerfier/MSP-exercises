@@ -14,8 +14,8 @@ doc/writing-the-report.md explains what each part should contain, and how it is 
 -->
 
 - **Name:** *David Charlier*
-- **Email:** *david.charlier@gmx.de*
-- **Education program:** *Software Development*
+- **Email:** *david.charlier0016@stud.hkr.se*
+- **Education program:** *Software Development TBSE3*
 - **Group in Assignment 2:** *Group 42, [repository](https://github.com/CatDruid/SPAssignment2)*
 - **Video:** *link to your video, 5 to 7 minutes*
 
@@ -204,8 +204,27 @@ Even though I believe it is now more readable, testable and better structured, I
 <!-- The numbers from ruff, radon, complexipy and coverage: what they showed, and what they did not. -->
 
 ### What I did
+- Gathered the metrics for the before and after of the pizzeria refactor
+- Put these values side by side and evaluated the change
+- E.g. cyclomatic complexity went down, especially average because of more functions
+- Figured which numbers changed why; Number of lines increased, as well as maintainability index
+- Saw what the metrics cover and what not 
+- => Godhart's law, if the metrics become the goal the true goal is lost, i.e. it is easy to get good numbers while the code is still bad
+- The last call / judgement is up to the developer
+- But the numbers can indicate problems, e.g. start with a function with a high cyclomatic complexity
+
+
+
+**Which number surprised you most, and what explained it?**
+That the cyclomatic complexity of receipt only went down by two (11 - 9). This was because it still did a lot, just  in a more refined and readable manner.
+**Which change in 07 made the code better without moving any number?**
+Renaming the variable names did certainly the most in terms of readability, but this is not tracked by any metric
+**Would you trust a colleague who said "I refactored the code, and the maintainability index went up by 10"? What would you ask?**
+Ît does tell me mostly that probably the line count went up and comments were removed or the refactor was unsuccesfull. I would ask them two show me a comparison of the code, or a snippet if it is a lot.
 
 ### An open question
+
+Are there other relevant metrics that may be worth tracking which have not been mentioned. It would be nice to track readability improvements such as renaming, though that may provoke Godharts's law. AI is probably good at measuring something like this? 
 
 ### What I think now
 
