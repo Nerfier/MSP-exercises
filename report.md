@@ -242,6 +242,64 @@ A small refactoring of your own, in this repo: the code before, the tests you pu
 the code after, measured before and after. Link the commits, and the tags before and after.
 -->
 
+### First Notes:
+
+Bugs:
+- if not a valid category; it will fail, (Also capitalization) because no safeguard, i.e. questions is None
+- pressing enter to answer takes the first option
+- You can choose an option that is removed by the joker
+- Maybe: For each three in a streak it doubles, but four in a row doesnt ?
+
+**Hard to test**
+- input()
+- print()
+- random(); A lot, shuffle questions, answers, joker
+- time() to get measure time
+- 5 global variables
+- load() from .json
+- highscores from .json
+
+**Smells**
+- Mysterious name [hs, s, cat, t, x, o, q, p, a, qs, pct, e] (everywhere)
+- Magic numbers [5 in 38, 40 in 46, p values in 70 and 72], more in scoring
+- Duplicates [print("=")]
+- Long function [ask: print questions, use joker, get answer, record points, print out]
+- [play: load, get name, print categories, keep time, print, end screen, highscores]
+- Comments [Not really helpful]
+- Repeated contitionals [line 67: kinda weird, line 111 for pct]
+- Primitive obsession [Nothing concrete for now]
+- Old code (128)
+
+Metrics before
+- Complexity matches observations; Play() and ask() are the 
+  main problems
+
+### What I did
+
+- Played the game to get familiar witht the behaviour
+- Tested edge cases while playing
+- looked at the code
+- Identified points, which make it hard to test
+- found smells
+- looked at metrics
+- Created first characterisation test using monkeypatch
+
+**Which bugs did you find by playing, and which by reading the code?**
+Looking at code: Invalid category results in error
+Playing: You can choose an option eliminated by the joker
+
+**Which of the stand-ins in the harness would not be needed if the code had been written with tests from the start?**
+the random and user inputs
+
+**Which smell will you start with, and why that one?**
+Definitely the mysterious names, it is easy to start with and helps greatly during later refactors and understanding the code in generall
+
+([`0307728`](https://github.com/Nerfier/MSP-exercises/commit/030772867caab4e9853a9cb42d9ba35a48df017c))
+
+### An open question
+
+Is it that easy to write code like this? It feels like even if it is made in a rush, it should have some structure, though I gues that depends on the level of the programmer.
+
 ## 10 The whole quiz
 
 <!--
